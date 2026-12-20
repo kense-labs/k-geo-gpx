@@ -1,4 +1,4 @@
-namespace core;
+namespace geo_gpx_core;
 
 import std;
 
