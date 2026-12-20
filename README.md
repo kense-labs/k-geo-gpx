@@ -1,6 +1,6 @@
 # k-geo-gpx
 
-K1816 · 轨迹交换 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1816 · 轨迹交换 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 GPX GPS 轨迹交换 XML 解析，提取 <trkpt lat="..." lon="..."> 轨迹点序列、校验 WGS84 范围并汇总海拔与点数。
 
@@ -11,7 +11,7 @@ GPX GPS 轨迹交换 XML 解析，提取 <trkpt lat="..." lon="..."> 轨迹点�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import geo_gpx;`：
 
 ```sh
-k add kense-labs/k-geo-gpx --version "^0.1.0"
+k add kense-labs/k-geo-gpx --version "^0.1.1"
 k lock
 k audit
 ```
