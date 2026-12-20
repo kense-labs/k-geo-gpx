@@ -12,5 +12,13 @@ fn main() {
 
     let eq = geo_gpx::read_track("<gpx><trkpt lat=\"-90.0\" lon=\"180.0\"/></gpx>");
     assert(eq.ok && eq.point_count == 1 && eq.last_lat_e2 == -9000);
+
+    let b1 = geo_gpx::read_track("<xml/>");
+    assert(!b1.ok && b1.rc == 1);
+    let b4 = geo_gpx::read_track("<gpx></gpx>");
+    assert(!b4.ok && b4.rc == 4);
+    assert(geo_gpx::gpx_diagnostic(0) == "ok");
+    assert(geo_gpx::gpx_diagnostic(1) == "missing_gpx_root");
+    assert(geo_gpx::gpx_diagnostic(4) == "empty_gpx_track");
     print("E2E OK");
 }
