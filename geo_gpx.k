@@ -11,7 +11,7 @@ struct TrackSummary {
     last_lon_e2: i64  = 0,
 }
 
-fn gpx_diagnostic(rc: i64) -> const u8[:] {
+inline fn gpx_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "missing_gpx_root"; }
     if rc == 2 { return "malformed_trkpt_attributes"; }
@@ -19,7 +19,7 @@ fn gpx_diagnostic(rc: i64) -> const u8[:] {
     return "empty_gpx_track";
 }
 
-fn read_track(xml: const u8[:]) -> TrackSummary {
+inline fn read_track(xml: const u8[:]) -> TrackSummary {
     if geo_gpx_core::find_tag(xml, 0, "<gpx") < 0 {
         return TrackSummary { ok: false, rc: 1, .. };
     }
